@@ -2,6 +2,12 @@
 
 Menu radial para Linux (GTK Layer Shell) controlado desde el boton gesture/workspaces de un Logitech MX Master, con soporte de acciones por JSON y feedback haptico via D-Bus.
 
+<p align="center">
+  <img src="assets/img1.png" alt="im1" width="280" />
+  <img src="assets/img2.png" alt="im2" width="280" />
+  <img src="assets/img3.png" alt="im3" width="280" />
+</p>
+
 ## Estructura del proyecto
 
 ```text
