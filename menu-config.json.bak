@@ -1,0 +1,199 @@
+{
+  "interaction": {
+    "enable_marking_mode": true,
+    "enable_turbo_mode": true,
+    "gesture_min_stroke_length": 210.0,
+    "gesture_min_stroke_angle": 20.0,
+    "gesture_jitter_threshold": 10.0,
+    "gesture_pause_timeout_ms": 100
+  },
+  "theme": {
+    "window_size": 560,
+    "center_radius": 50.0,
+    "child_radius": 31.0,
+    "child_distance": 132.0,
+    "wedge_inner_radius": 100.0,
+    "wedge_outer_radius": 214.0,
+    "separator_outer_radius": 310.0,
+    "icon_size": 26,
+    "center_icon_size": 30,
+    "label_size": 12.0,
+    "background_color": "#FFFDFC",
+    "border_color": "#DAD6D2",
+    "text_color": "#232323",
+    "action_color": "#FFC8E1",
+    "hover_color": "#FFE8F1",
+    "wedge_highlight": "#FFD2E666",
+    "shadow_color": "#00000040"
+  },
+  "root": {
+    "label": "Launcher",
+    "icon": "view-grid-symbolic",
+    "action": null,
+    "children": [
+      {
+        "label": "Terminal",
+        "icon": "utilities-terminal-symbolic",
+        "action": {
+          "type": "command",
+          "command": "warp-terminal"
+        },
+        "children": []
+      },
+      {
+        "label": "Files",
+        "icon": "system-file-manager-symbolic",
+        "action": null,
+        "children": [
+          {
+            "label": "Home",
+            "icon": "user-home-symbolic",
+            "action": {
+              "type": "file",
+              "path": "{{home}}"
+            },
+            "children": []
+          },
+          {
+            "label": "Downloads",
+            "icon": "folder-download-symbolic",
+            "action": {
+              "type": "file",
+              "path": "{{home}}/Downloads"
+            },
+            "children": []
+          },
+          {
+            "label": "Projects",
+            "icon": "folder-symbolic",
+            "action": {
+              "type": "file",
+              "path": "{{home}}/Projects"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Web",
+        "icon": "web-browser-symbolic",
+        "action": null,
+        "children": [
+          {
+            "label": "Firefox",
+            "icon": "web-browser-symbolic",
+            "action": {
+              "type": "command",
+              "command": "firefox"
+            },
+            "children": []
+          },
+          {
+            "label": "Mail",
+            "icon": "mail-send-receive-symbolic",
+            "action": {
+              "type": "command",
+              "command": "xdg-email"
+            },
+            "children": []
+          },
+          {
+            "label": "Chat",
+            "icon": "chat-symbolic",
+            "action": {
+              "type": "uri",
+              "uri": "https://chat.openai.com"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Code",
+        "icon": "applications-development-symbolic",
+        "action": null,
+        "children": [
+          {
+            "label": "VS Code",
+            "icon": "applications-development-symbolic",
+            "action": {
+              "type": "command",
+              "command": "code {{cwd}}"
+            },
+            "children": []
+          },
+          {
+            "label": "Build",
+            "icon": "system-run-symbolic",
+            "action": {
+              "type": "command",
+              "command": "cargo build",
+              "detached": false,
+              "delayed": true
+            },
+            "children": []
+          },
+          {
+            "label": "Tests",
+            "icon": "view-list-symbolic",
+            "action": {
+              "type": "command",
+              "command": "cargo test",
+              "detached": false,
+              "delayed": true
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Git",
+        "icon": "emblem-synchronizing-symbolic",
+        "action": null,
+        "children": [
+          {
+            "label": "Status",
+            "icon": "view-list-symbolic",
+            "action": {
+              "type": "command",
+              "command": "git status",
+              "detached": false,
+              "delayed": true
+            },
+            "children": []
+          },
+          {
+            "label": "Commit",
+            "icon": "document-save-symbolic",
+            "action": {
+              "type": "command",
+              "command": "git commit",
+              "detached": false,
+              "delayed": true
+            },
+            "children": []
+          },
+          {
+            "label": "Push",
+            "icon": "go-up-symbolic",
+            "action": {
+              "type": "command",
+              "command": "git push",
+              "detached": false,
+              "delayed": true
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Exit",
+        "icon": "window-close-symbolic",
+        "action": {
+          "type": "close"
+        },
+        "children": []
+      }
+    ]
+  }
+}

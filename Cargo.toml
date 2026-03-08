@@ -1,0 +1,20 @@
+[package]
+name = "radial-menu"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gtk = "0.18.2"
+gdk = "0.18.2"
+gtk_layer_shell = { package = "gtk-layer-shell", version = "0.8.2" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+evdev = "0.13"
+x11-dl = "2.21"
+zbus = { version = "5.12", default-features = true }
+tokio = { version = "1", features = ["rt", "time"] }
+libc = "0.2"
+
+[[bin]]
+name = "radial-menu-config"
+path = "src/bin/radial_menu_config.rs"

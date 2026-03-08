@@ -1,0 +1,13 @@
+[Unit]
+Description=MX Action Ring daemon
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/mx_action_ring
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
