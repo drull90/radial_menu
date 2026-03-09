@@ -97,6 +97,7 @@ La ventana muestra preview en vivo a la izquierda y edicion completa de menu/tem
 
 La instalacion crea lanzadores solo para `radial-menu` y `radial-menu-config`. `mx_action_ring` se instala como servicio de usuario y no aparece en el menu de aplicaciones.
 Si existia un lanzador antiguo del servicio, el instalador lo elimina automaticamente.
+Si vienes de una version anterior que lo instalo como servicio de sistema, el instalador tambien deshabilita y elimina `/etc/systemd/system/mx-action-ring.service` para evitar errores de display y dobles instancias.
 
 Variantes utiles:
 
@@ -150,6 +151,7 @@ Activa:
 
 ```bash
 systemctl --user daemon-reload
+systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XAUTHORITY XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 systemctl --user enable --now mx-action-ring.service
 ```
 

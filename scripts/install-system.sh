@@ -4,6 +4,9 @@ set -euo pipefail
 INSTALL_UDEV=true
 ENABLE_SERVICE=true
 BIN_DIR="/usr/local/bin"
+SYSTEMD_USER_DIR="$HOME/.config/systemd/user"
+SYSTEMD_USER_SERVICE="$SYSTEMD_USER_DIR/mx-action-ring.service"
+LEGACY_SYSTEMD_SERVICE="/etc/systemd/system/mx-action-ring.service"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -77,16 +80,34 @@ install_bin "$BUILD_DIR/mx_action_ring" "$BIN_DIR/mx_action_ring"
 install_bin "$BUILD_DIR/radial-menu" "$BIN_DIR/radial-menu"
 install_bin "$BUILD_DIR/radial-menu-config" "$BIN_DIR/radial-menu-config"
 
-echo "[3/5] Instalando servicio systemd de usuario..."
-mkdir -p "$HOME/.config/systemd/user"
+echo "[3/5] Instalando servicio systemd..."
+mkdir -p "$SYSTEMD_USER_DIR"
 install -m 0644 \
   "$REPO_ROOT/packaging/systemd/mx-action-ring.service" \
-  "$HOME/.config/systemd/user/mx-action-ring.service"
+  "$SYSTEMD_USER_SERVICE"
+
+if [[ -e "$LEGACY_SYSTEMD_SERVICE" ]]; then
+  if command -v sudo >/dev/null 2>&1; then
+    echo "Detectado servicio legado en /etc/systemd/system; migrando a servicio de usuario..."
+    sudo systemctl disable --now mx-action-ring.service >/dev/null 2>&1 || true
+    sudo rm -f "$LEGACY_SYSTEMD_SERVICE"
+    sudo systemctl daemon-reload
+  else
+    echo "Aviso: existe $LEGACY_SYSTEMD_SERVICE. Eliminelo con sudo para evitar dos instancias."
+  fi
+fi
 
 systemctl --user daemon-reload
 if [[ "$ENABLE_SERVICE" == true ]]; then
-  systemctl --user enable mx-action-ring.service
-  systemctl --user restart mx-action-ring.service
+  systemctl --user import-environment \
+    DISPLAY \
+    WAYLAND_DISPLAY \
+    XAUTHORITY \
+    XDG_RUNTIME_DIR \
+    DBUS_SESSION_BUS_ADDRESS \
+    XDG_CURRENT_DESKTOP \
+    XDG_SESSION_TYPE || true
+  systemctl --user enable --now mx-action-ring.service
   echo "Servicio habilitado y reiniciado: mx-action-ring.service"
 else
   echo "Servicio instalado, pero no habilitado (--skip-service)."
